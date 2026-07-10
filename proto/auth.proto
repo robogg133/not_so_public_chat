@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package auth;
+
+service RegistrationService {
+  rpc Registration(RegistrationRequest) returns (RegistrationResponse);
+}
+
+message RegistrationRequest {
+  bytes message = 1;
+  bytes identifier = 2;
+}
+
+message RegistrationResponse {
+    bytes message = 1;
+}
+
+message RegistrationUpload {
+  bytes envelope = 1;
+  bytes masking_key = 2;
+  bytes client_s_pk = 3;
+}
+
+message CredentialRequest {
+  bytes blinded_element = 1;
+  bytes ke1_message = 2;
+}
+
+message ServerLoginBuilder {
+  bytes server_s_pk = 1;
+  bytes evaluation_element = 2;
+  bytes masking_nonce = 3;
+  bytes masked_response = 4;
+  bytes oprf_key = 5;
+  bytes ke2_builder = 6;
+}
+
+message CredentialFinalization {
+  bytes ke3_message = 1;
+}
+
+message CredentialResponse {
+  bytes evaluation_element = 1;
+  bytes masking_nonce = 2;
+  bytes masked_response = 3;
+  bytes ke2_message = 4;
+}
+
+message RegistrationRecord {
+  bytes payload = 1;
+  bytes ciphertext = 2;
+  bytes nonce = 3;
+}
+
+message RegistrationRecordResponse {
+  bool success = 1;
+  string message = 2;
+}
